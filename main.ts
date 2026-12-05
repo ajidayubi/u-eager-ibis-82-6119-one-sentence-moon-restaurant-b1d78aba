@@ -18,6 +18,10 @@ if (REVIEW.trim().length === 0) {
 if (REVIEW !== REVIEW.trim()) {
   throw new Error("review must not start or end with whitespace");
 }
+// One sentence only: exactly one terminal period, no other sentence ends.
+if ((REVIEW.match(/\./g) || []).length !== 1 || !REVIEW.endsWith(".")) {
+  throw new Error("review must be exactly one sentence");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", REVIEW, "utf8");
